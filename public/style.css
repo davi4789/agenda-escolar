@@ -1,0 +1,232 @@
+/* Paleta do PDF:
+   #16324F azul-escuro | #2557A7 azul | #F3F6FA cinza-claro | #FFFFFF branco
+   #243447 cinza-escuro | #17603A verde-escuro | #A32626 vermelho-escuro */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    background-color: #F3F6FA;
+    color: #243447;
+    margin: 0;
+    overflow-wrap: anywhere; /* textos longos quebram a linha, sem rolagem lateral */
+}
+
+header {
+    background-color: #16324F;
+    color: #FFFFFF;
+    padding: 16px;
+    text-align: center;
+}
+
+h1, h2 {
+    font-size: 24px;
+    color: #16324F;
+}
+
+header h1 {
+    margin: 0;
+    color: #FFFFFF;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 18px;
+    color: #16324F;
+    margin-top: 0;
+}
+
+/* Login e cadastro */
+.container {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    margin: 32px auto;
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Formulários */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, select, textarea {
+    font-family: inherit;
+    font-size: 16px;
+    color: #243447;
+    background-color: #FFFFFF;
+    padding: 10px;
+    border: 1px solid #243447;
+    border-radius: 4px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.checkbox-container input {
+    width: 22px;
+    height: 22px;
+    min-height: 0;
+    flex-shrink: 0;
+}
+
+a {
+    color: #2557A7;
+    display: inline-block;
+    padding: 8px 0;
+}
+
+/* Botões (altura mínima de 44px para tocar com facilidade) */
+button {
+    font-family: inherit;
+    font-size: 16px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.btn-principal {
+    background-color: #2557A7;
+    color: #FFFFFF;
+    border: 1px solid #2557A7;
+}
+
+.btn-principal:hover {
+    background-color: #16324F;
+}
+
+.btn-secundario {
+    background-color: #FFFFFF;
+    color: #2557A7;
+    border: 1px solid #2557A7;
+}
+
+.btn-excluir {
+    background-color: #A32626;
+    color: #FFFFFF;
+    border: 1px solid #A32626;
+}
+
+/* Mensagens */
+.mensagem {
+    font-weight: bold;
+    padding: 12px;
+    border: 2px solid;
+    border-radius: 4px;
+}
+
+.mensagem.sucesso {
+    color: #17603A;
+}
+
+.mensagem.erro {
+    color: #A32626;
+}
+
+/* Agenda: no celular o formulário fica acima da lista */
+.header-agenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+}
+
+.btn-sair {
+    border-color: #FFFFFF;
+}
+
+.agenda-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.form-section, .list-section {
+    background-color: #FFFFFF;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.cartao-tarefa {
+    background-color: #FFFFFF;
+    border: 1px solid #243447;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+}
+
+.descricao {
+    white-space: pre-line;
+}
+
+.cartao-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.cartao-botoes button {
+    flex: 1;
+}
+
+.status-lembrete {
+    color: #17603A;
+    font-weight: bold;
+}
+
+.previa {
+    background-color: #F3F6FA;
+    border-left: 4px solid #17603A;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.previa h3 {
+    color: #17603A;
+}
+
+.previa p:last-child {
+    margin-bottom: 0;
+}
+
+/* Computador: formulário e lista lado a lado */
+@media (min-width: 720px) {
+    .agenda-container {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}

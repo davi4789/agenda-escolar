@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Escolar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header-agenda">
+        <h1>Agenda Escolar</h1>
+        <button type="button" id="btn-sair" class="btn-principal btn-sair">Sair</button>
+    </header>
+
+    <main class="agenda-container">
+        <section class="form-section">
+            <h2 id="form-titulo">Nova tarefa</h2>
+            <p id="mensagem" class="mensagem" role="status" hidden></p>
+            <div id="previa-lembrete" class="previa" hidden></div>
+
+            <form id="form-tarefa">
+                <input type="hidden" id="tarefa-id">
+
+                <label for="titulo">Título</label>
+                <input type="text" id="titulo" maxlength="150" required>
+
+                <label for="tipo">Tipo</label>
+                <select id="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="Prova">Prova</option>
+                    <option value="Trabalho">Trabalho</option>
+                    <option value="Outra">Outra</option>
+                </select>
+
+                <label for="data">Data de entrega</label>
+                <input type="date" id="data" min="1000-01-01" max="9999-12-31" required>
+
+                <label for="descricao">Descrição (opcional)</label>
+                <textarea id="descricao" rows="3" maxlength="2000"></textarea>
+
+                <div class="checkbox-container">
+                    <input type="checkbox" id="lembrete">
+                    <label for="lembrete">Quero um lembrete por e-mail</label>
+                </div>
+
+                <button type="submit" class="btn-principal">Salvar tarefa</button>
+                <button type="button" class="btn-secundario" id="btn-cancelar" hidden>Cancelar edição</button>
+            </form>
+        </section>
+
+        <section class="list-section">
+            <h2>Minhas tarefas</h2>
+            <p id="mensagem-lista" class="mensagem" role="status" hidden></p>
+            <div id="lista-tarefas"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
