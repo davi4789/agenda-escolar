@@ -111,4 +111,18 @@ http://localhost:3000
 ## Bibliotecas utilizadas
 
 | Biblioteca | Função |
-|---
+|---|---|
+| `express` | Criação do servidor e gerenciamento das rotas |
+| `mysql2` | Comunicação entre o sistema e o banco de dados MySQL |
+| `bcrypt` | Criptografia das senhas dos usuários |
+| `express-session` | Gerenciamento das sessões de login |
+| `dotenv` | Leitura das configurações armazenadas no arquivo `.env` |
+| `cors` | Controle de acesso às requisições entre diferentes origens |
+| `nodemon` | Reinicialização automática do servidor durante o desenvolvimento |
+
+## Observações
+
+- Os lembretes por e-mail são simulados. O sistema apresenta uma prévia do lembrete, sem realizar o envio de mensagens reais.
+- Cada aluno visualiza e gerencia somente as próprias tarefas.
+- O arquivo `.env` contém configurações privadas e não deve ser compartilhado.
+- A pasta `node_modules/` é criada automaticamente pelo comando `npm install`.
